@@ -16,3 +16,25 @@ function divide(num1, num2) {
   }
   return num1 / num2;
 }
+
+function operate(operator, num1, num2) {
+  const a = Number(num1);
+  const b = Number(num2);
+
+  switch (operator) {
+    case "+":
+      return add(a, b);
+
+    case "-":
+      return subtract(a, b);
+
+    case "*":
+      return multiply(a, b);
+
+    case "/":
+      return divide(a, b);
+
+    default:
+      return "Wrong operator!";
+  }
+}
