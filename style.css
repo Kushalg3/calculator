@@ -1,0 +1,32 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 320px;
+}
+
+.display {
+  overflow: hidden;
+  text-align: right;
+}
+
+.keypad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.keypad button {
+  flex: 0 0 calc(25% - 3px);
+  padding: 2px;
+}
+
+.keypad button.span-2 {
+  flex: 0 0 calc(50% - 2px);
+}
