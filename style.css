@@ -1,3 +1,4 @@
+/* Center the calculator vertically and horizontally within the viewport */
 body {
   min-height: 100vh;
   margin: 0;
@@ -12,10 +13,12 @@ body {
 }
 
 .display {
+  /* Prevent long results or error messages from stretching the calculator width */
   overflow: hidden;
   text-align: right;
 }
 
+/* 4-column wrapping keypad with 4px gutters */
 .keypad {
   display: flex;
   flex-wrap: wrap;
@@ -23,10 +26,12 @@ body {
 }
 
 .keypad button {
+  /* Subtract 3px (3 gaps * 4px / 4 buttons) so four buttons fit evenly per row */
   flex: 0 0 calc(25% - 3px);
   padding: 2px;
 }
 
 .keypad button.span-2 {
+  /* Subtract 2px (half of the single 4px gutter) so 2-column keys align with the 4-column grid */
   flex: 0 0 calc(50% - 2px);
 }
