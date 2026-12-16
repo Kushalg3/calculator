@@ -1,37 +1,202 @@
-/* Center the calculator vertically and horizontally within the viewport */
+/* =========================================
+  Calculator App - Modern Light Theme CSS
+   ========================================= */
+
+/* Base styles for the page */
+/* Center the calculator vertically and horizontally */
+/* Apply a modern purple gradient background */
 body {
   min-height: 100vh;
   margin: 0;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
 }
 
+/* Calculator container */
+/* Defines the calculator's width and adds subtle borders */
 .container {
   width: 100%;
   max-width: 320px;
+  padding: 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 }
 
+/* Display area styling */
+/* Shows calculated results with a clean white gradient background */
 .display {
-  /* Prevent long results or error messages from stretching the calculator width */
   overflow: hidden;
   text-align: right;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 24px;
+  padding: 24px 20px;
+  color: #333;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+  font-size: 36px;
+  font-weight: 500;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  letter-spacing: 1px;
+  border: 2px solid #e9ecef;
 }
 
-/* 4-column wrapping keypad with 4px gutters */
+/* Keypad grid layout */
+/* 4-column wrapping flexbox layout with 12px gaps */
 .keypad {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 12px;
+  align-items: center;
 }
 
+/* Number buttons and common button styles */
+/* All buttons have rounded corners, hover effects, and centered content */
 .keypad button {
-  /* Subtract 3px (3 gaps * 4px / 4 buttons) so four buttons fit evenly per row */
-  flex: 0 0 calc(25% - 3px);
-  padding: 2px;
+  /* Calculate 25% width minus gap adjustment for 4 buttons per row */
+  flex: 0 0 calc(25% - 9px);
+  padding: 16px 0;
+  font-size: 20px;
+  font-weight: 500;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* Button hover state - subtle lift effect */
+.keypad button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Button active state - pressed down effect */
+.keypad button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Wider buttons (span 2 columns) */
+/* Adjusts width to span half the keypad for 0 and AC buttons */
 .keypad button.span-2 {
-  /* Subtract 2px (half of the single 4px gutter) so 2-column keys align with the 4-column grid */
-  flex: 0 0 calc(50% - 2px);
+  /* Calculate 50% width minus gap adjustment for 2 buttons per row */
+  flex: 0 0 calc(50% - 6px);
+}
+
+/* Operator buttons (/ * - +) */
+/* Blue gradient for high visibility against light background */
+.keypad button[data-operator] {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  font-weight: 600;
+}
+
+/* Operator button hover state */
+.keypad button[data-operator]:hover {
+  background: linear-gradient(135deg, #3da1db 0%, #00d9eb 100%);
+}
+
+/* Equals button (=) */
+/* Soft pink gradient for clear distinction */
+.keypad button[data-action="equals"] {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: #333;
+  font-weight: 600;
+}
+
+/* Equals button hover state */
+.keypad button[data-action="equals"]:hover {
+  background: linear-gradient(135deg, #ff8a8a 0%, #f8dadb 100%);
+}
+
+/* Clear (AC) and Delete (DEL) buttons */
+/* Light orange gradient for utility functions */
+.keypad button[data-action="clear"],
+.keypad button[data-action="delete"] {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #333;
+  font-weight: 600;
+}
+
+/* Clear and Delete buttons hover state */
+.keypad button[data-action="clear"]:hover,
+.keypad button[data-action="delete"]:hover {
+  background: linear-gradient(135deg, #f0dba3 0%, #eba680 100%);
+}
+
+/* Decimal button (.) */
+/* Light blue gradient for minor utility functions */
+.keypad button[data-action="decimal"] {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  color: #333;
+}
+
+/* Decimal button hover state */
+.keypad button[data-action="decimal"]:hover {
+  background: linear-gradient(135deg, #d1dcf5 0%, #b8c3ee 100%);
+}
+
+/* AC button spanning 2 columns */
+/* Same styling as individual clear button when wide */
+.keypad button[data-action="clear"].span-2 {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+/* AC button spanning 2 columns hover state */
+.keypad button[data-action="clear"].span-2:hover {
+  background: linear-gradient(135deg, #f0dba3 0%, #eba680 100%);
+}
+
+/* Calculator wrapper */
+/* Centers the calculator on the page */
+.calculator-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Calculator title */
+/* White text with shadow for visibility on gradient background */
+.calculator-wrapper h1 {
+  color: white;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile responsiveness */
+/* Adjust styles for smaller screens */
+@media (max-width: 480px) {
+  body {
+    padding: 20px;
+  }
+  
+  .calculator-wrapper h1 {
+    font-size: 24px;
+  }
+  
+  .display {
+    padding: 20px 16px;
+    font-size: 32px;
+    min-height: 80px;
+  }
+  
+  .keypad button {
+    padding: 16px;
+    font-size: 18px;
+  }
 }

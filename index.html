@@ -10,43 +10,51 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="container">
+    <main class="calculator-wrapper">
       <h1>Calculator</h1>
-      <!-- Live region announces calculated results and errors to screen readers -->
-      <div class="display" id="display" role="status" aria-live="polite">0</div>
-      <!-- Buttons use data-* attributes so script.js can bind digits, operators, and actions uniformly -->
-      <div class="keypad" role="group" aria-label="Calculator keypad">
-        <button
-          type="button"
-          class="span-2"
-          data-action="clear"
-          aria-label="Clear"
-        >
-          AC
-        </button>
-        <button type="button" data-action="delete" aria-label="Delete">
-          DEL
-        </button>
-        <button type="button" data-operator="/">/</button>
-        <button type="button" data-digit="1">1</button>
-        <button type="button" data-digit="2">2</button>
-        <button type="button" data-digit="3">3</button>
-        <button type="button" data-operator="*">*</button>
-        <button type="button" data-digit="4">4</button>
-        <button type="button" data-digit="5">5</button>
-        <button type="button" data-digit="6">6</button>
-        <button type="button" data-operator="-">-</button>
-        <button type="button" data-digit="7">7</button>
-        <button type="button" data-digit="8">8</button>
-        <button type="button" data-digit="9">9</button>
-        <button type="button" data-operator="+">+</button>
-        <button type="button" class="span-2" data-digit="0">0</button>
-        <button type="button" data-action="decimal" aria-label="Decimal point">
-          .
-        </button>
-        <button type="button" data-action="equals" aria-label="Equals">
-          =
-        </button>
+      <div class="container">
+        <!-- Live region announces calculated results and errors to screen readers -->
+        <div class="display" id="display" role="status" aria-live="polite">
+          0
+        </div>
+        <!-- Buttons use data-* attributes so script.js can bind digits, operators, and actions uniformly -->
+        <div class="keypad" role="group" aria-label="Calculator keypad">
+          <button
+            type="button"
+            class="span-2"
+            data-action="clear"
+            aria-label="Clear"
+          >
+            AC
+          </button>
+          <button type="button" data-action="delete" aria-label="Delete">
+            DEL
+          </button>
+          <button type="button" data-operator="/">/</button>
+          <button type="button" data-digit="1">1</button>
+          <button type="button" data-digit="2">2</button>
+          <button type="button" data-digit="3">3</button>
+          <button type="button" data-operator="*">*</button>
+          <button type="button" data-digit="4">4</button>
+          <button type="button" data-digit="5">5</button>
+          <button type="button" data-digit="6">6</button>
+          <button type="button" data-operator="-">-</button>
+          <button type="button" data-digit="7">7</button>
+          <button type="button" data-digit="8">8</button>
+          <button type="button" data-digit="9">9</button>
+          <button type="button" data-operator="+">+</button>
+          <button type="button" class="span-2" data-digit="0">0</button>
+          <button
+            type="button"
+            data-action="decimal"
+            aria-label="Decimal point"
+          >
+            .
+          </button>
+          <button type="button" data-action="equals" aria-label="Equals">
+            =
+          </button>
+        </div>
       </div>
     </main>
     <script src="script.js"></script>
