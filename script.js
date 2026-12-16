@@ -68,12 +68,12 @@ function appendDigit(digit) {
  * Adds one decimal point to the current operand and prevents duplicate decimals.
  */
 function appendDecimal() {
-  if (display.textContent.includes(".")) {
-    return;
-  }
   if (shouldResetDisplay) {
     display.textContent = "0.";
   } else {
+    if (display.textContent.includes(".")) {
+      return;
+    }
     display.textContent += ".";
   }
   shouldResetDisplay = false;
