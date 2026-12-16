@@ -120,7 +120,7 @@ function handleActions(action) {
     shouldResetDisplay = true;
     currentOperator = null;
   } else if (action === "clear") {
-    display.textContent = "0";
+    clearState();
   } else if (action === "delete") {
     // Delete the trailing character, falling back to "0" so the display is never empty
     if (display.textContent !== "0" && display.textContent.length !== 1) {
@@ -131,6 +131,17 @@ function handleActions(action) {
   } else {
     appendDecimal();
   }
+}
+
+/**
+ * Resets all calculator state variables to their default values.
+ */
+function clearState() {
+  firstOperand = "";
+  secondOperand = "";
+  currentOperator = null;
+  shouldResetDisplay = false;
+  display.textContent = "0";
 }
 
 // Bind keypad buttons using their data-* attributes
