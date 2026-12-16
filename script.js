@@ -165,3 +165,37 @@ document.querySelectorAll("[data-action]").forEach((button) => {
     handleActions(button.dataset.action);
   });
 });
+
+document.addEventListener("keydown", (event) => {
+  const key = event.key;
+
+  if (key >= 0 && key <= 9) {
+    appendDigit(key.toString());
+    return;
+  }
+
+  if (key === ".") {
+    handleActions("decimal");
+    return;
+  }
+
+  if (["+", "-", "*", "/"].includes(key)) {
+    handleOperator(key);
+    return;
+  }
+
+  if (key === "Enter" || key === "=") {
+    handleActions("equals");
+    return;
+  }
+
+  if (key === "Escape" || key.toLowerCase() === "c") {
+    handleActions("clear");
+    return;
+  }
+
+  if (key === "Backspace") {
+    handleActions("delete");
+    return;
+  }
+});
